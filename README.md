@@ -74,7 +74,7 @@ bash scripts/install-user.sh examples/user-CLAUDE.md
 
 | いつ | 何をするか |
 | - | - |
-| コマンドの実行前 | 広い範囲の `rm -rf`、force push、`git reset --hard`、`git clean -f`、ダウンロードしたスクリプトの直接実行、リポジトリの公開化、`.env` の表示を止める |
+| コマンドの実行前 | 広い範囲の `rm -rf`、force push、`git reset --hard`、`git clean -f`、ダウンロードしたスクリプトの直接実行、リポジトリの公開化、`.env` の表示（`cat`・`grep`・`sed`・`Get-Content` など）を止める。スクリプト経由の読み取りまでは防げない（Read ツールでの読み取りは雛形の `.claude/settings.json` の deny で止める） |
 | ファイルの書き込み前 | AWS・GitHub・Anthropic・OpenAI・Google・Slack のキーや秘密鍵らしき文字列を書こうとしたら止める（`.env` 自体への書き込みは通す） |
 | セッションの開始時 | CLAUDE.md / AGENTS.md が無い・200行を超える・個人用ファイルがコミットされている・`.claude/` が gitignore されている時だけ、Claude に一言伝える |
 

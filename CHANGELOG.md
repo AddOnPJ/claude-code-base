@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 — 2026-12-11
+- `.env` の表示を止めるフックが、`git log --name-only -- .env` のような関係ないコマンドまで止めていたのを直した（コマンド名を単語として見るように） / Fix: the .env guard blocked unrelated commands such as `git log --name-only -- .env`; command names are now matched as whole words
+- `grep`・`sed`・`awk`・`sort`・`Select-String`・`findstr` などで `.env` を表示するのも止めるように。`app.env` のような名前、`cat .env|…`、引用符付きのパスも対象に / The .env guard now also covers grep, sed, awk, sort, Select-String, findstr and more, plus `app.env`-style names, piped and quoted paths
+- テストが、`python3` が Microsoft Store の仮のものしか無い Windows でも `python`・`py` を使って動くように / Tests: fall back to `python` or `py` when `python3` is only the Windows Store stub
+
 ## 1.1.1 — 2026-12-11
 - macOS で `.env.example` の表示まで止めていたのを直した / Fix: on macOS, reading .env.example was wrongly blocked
 
