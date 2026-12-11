@@ -53,6 +53,7 @@ Only the block between the markers in `~/.claude/CLAUDE.md` is replaced; the fil
 
 | Goal | Type | What happens |
 | - | - | - |
+| See how to use it | `/addon-base:help` (or `/addon-base:help <topic>`) | Explains commands, settings and troubleshooting inside Claude Code |
 | Start a project | `/addon-base:new-project <description>` | Copies the template, fills AGENTS.md from the actual code, marks unknowns "needs confirmation", commits |
 | Check the setup | `/addon-base:audit` | Read-only audit with findings ranked by severity |
 | Fix an existing repo | `/addon-base:retrofit` | Audit → plan → your approval → one commit per topic |
@@ -72,6 +73,28 @@ Set **Language** to `en` in the plugin settings for English templates and messag
 - Claude Code 2.1.271 or later
 - Hooks run in bash; on Windows, install Git for Windows (Git Bash). No jq needed
 
+## Update
+
+Run these in a terminal, then restart Claude Code:
+
+```
+claude plugin marketplace update addonpj
+claude plugin update addon-base@addonpj
+```
+
+To pause it: `claude plugin disable addon-base@addonpj` (`enable` to resume). To remove it: `claude plugin uninstall addon-base@addonpj`.
+
+## Troubleshooting
+
+| What happened | What to do |
+| - | - |
+| "userConfig options not yet set" | You have not saved settings yet; the defaults (Japanese, all guards on) apply. Nothing to fix |
+| Installed or updated, but nothing changed | Restart Claude Code; open sessions do not pick it up |
+| A guard blocked something | The reason goes to Claude, which tries another way. If you really need it (e.g. a force push), run it yourself in a terminal |
+| A guard blocked something unrelated | Report the command in [Issues](https://github.com/AddOnPJ/claude-code-base/issues). In a hurry, switch that guard off in the settings for now |
+| Hooks do not run on Windows | Install Git for Windows (Git Bash) |
+| Forgot how to use it | Type `/addon-base:help` in Claude Code |
+
 ## Development
 
 ```bash
@@ -80,7 +103,7 @@ claude plugin validate --strict .
 claude plugin validate --strict plugins/addon-base
 ```
 
-Bump `version` in `plugins/addon-base/.claude-plugin/plugin.json` and update `CHANGELOG.md` with every change.
+Bump `version` in `plugins/addon-base/.claude-plugin/plugin.json` and update `CHANGELOG.md` with every change. The other development rules (pull requests, commit author) are in [AGENTS.md](AGENTS.md) (Japanese).
 
 ## License
 

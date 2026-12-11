@@ -56,6 +56,7 @@ bash scripts/install-user.sh examples/user-CLAUDE.md
 
 | やりたいこと | 打つもの | 何が起きるか |
 | - | - | - |
+| 使い方を見る | `/addon-base:help`（`/addon-base:help ガード` のように話題も指定できる） | Claude Code の中で、この使い方・設定・困ったときの対処を説明する |
 | 新しいプロジェクトを始める | `/addon-base:new-project 〇〇を作る` | 雛形を写し、AGENTS.md の目的・技術・コマンドを中身から埋めてコミット。分からない所は「（要確認）」で残す |
 | 今の構成が大丈夫か見る | `/addon-base:audit` | 読むだけで点検し、問題を重い順に表で出す。何も変えない |
 | 既存のリポジトリを直す | `/addon-base:retrofit` | 点検 → 計画 → 確認 → 1テーマ1コミットで移行。長すぎる CLAUDE.md の分割、`.claude/` の共有など |
@@ -64,7 +65,7 @@ bash scripts/install-user.sh examples/user-CLAUDE.md
 | バグや Issue を直す | `/addon-base:fix-issue 12` | 再現テストを先に書いてから最小限の修正 |
 | コミットする | `/addon-base:commit`（`push` を付けると push まで） | 秘密情報や個人用ファイルが混ざっていないか見てからコミット |
 
-スキル名の頭の `/addon-base:` まで打つと候補が出ます。new-project・audit・learn・review・fix-issue は、Claude が話の流れから自分で使うこともあります（retrofit と commit は自分で打った時だけ動きます）。
+スキル名の頭の `/addon-base:` まで打つと候補が出ます。help・new-project・audit・learn・review・fix-issue は、Claude が話の流れから自分で使うこともあります（retrofit と commit は自分で打った時だけ動きます）。
 
 ### 専門エージェント
 
@@ -111,9 +112,25 @@ bash scripts/install-user.sh examples/user-CLAUDE.md
 
 ## 更新
 
+ターミナルで次の2つを順に実行し、Claude Code を開き直します。
+
 ```
-/plugin marketplace update addonpj
+claude plugin marketplace update addonpj
+claude plugin update addon-base@addonpj
 ```
+
+一時的に止めるときは `claude plugin disable addon-base@addonpj`（戻すときは `enable`）、外すときは `claude plugin uninstall addon-base@addonpj` です。
+
+## 困ったとき
+
+| 起きたこと | どうするか |
+| - | - |
+| 「userConfig options not yet set」と出る | 設定を一度も保存していないだけです。既定値（日本語・守りは全部入）で動くので、そのままで大丈夫です |
+| 入れた・更新したのに効かない | Claude Code を開き直してください。開いていたセッションには反映されません |
+| ガードに止められた | 理由は Claude に伝わり、Claude が別のやり方を考えます。本当に必要な操作（force push など）は自分でターミナルで実行してください |
+| 関係ない操作まで止められた | 止められたコマンドを添えて [Issues](https://github.com/AddOnPJ/claude-code-base/issues) に報告してください。急ぐ時は、そのガードだけ設定で一時的に切れます |
+| Windows でフックが動かない | Git for Windows（Git Bash）を入れてください |
+| 使い方を忘れた | Claude Code で `/addon-base:help` と打ってください |
 
 ## 開発
 
@@ -123,7 +140,7 @@ claude plugin validate --strict .                         # 目録の検証
 claude plugin validate --strict plugins/addon-base        # プラグインの検証
 ```
 
-変更したら `plugins/addon-base/.claude-plugin/plugin.json` の `version` を上げ、`CHANGELOG.md` に書いてください。
+変更したら `plugins/addon-base/.claude-plugin/plugin.json` の `version` を上げ、`CHANGELOG.md` に書いてください。そのほかの開発ルール（PR で出す、コミットの作者名など）は [AGENTS.md](AGENTS.md) にあります。
 
 ## ライセンス
 
