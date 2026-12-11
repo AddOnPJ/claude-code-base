@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "addonpj",
+  "description": "AddOnPJ の Claude Code プラグイン / Claude Code plugins by AddOnPJ",
+  "owner": { "name": "AddOnPJ", "url": "https://github.com/AddOnPJ" },
+  "plugins": [
+    {
+      "name": "addon-base",
+      "source": "./plugins/addon-base",
+      "description": "プロジェクトの土台作成・既存リポジトリの移行・共通スキルとエージェント・安全フック / Project foundation, migration, shared skills and agents, safety hooks",
+      "category": "productivity",
+      "tags": ["scaffold", "agents-md", "hooks", "japanese"]
+    }
+  ]
+}

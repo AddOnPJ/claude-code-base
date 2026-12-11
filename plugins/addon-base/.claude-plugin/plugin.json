@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "addon-base",
+  "displayName": "AddOn Base",
+  "version": "1.1.0",
+  "description": "Claude Code の土台：プロジェクトの雛形作成と既存リポジトリの移行、レビュー・修正・コミットのスキル、専門エージェント、危険なコマンドと秘密情報の書き込みを止めるフック / A foundation for Claude Code projects: scaffolding, migration of existing repos, review/fix/commit skills, specialist agents, and guard hooks",
+  "author": { "name": "AddOnPJ", "url": "https://github.com/AddOnPJ" },
+  "homepage": "https://github.com/AddOnPJ/claude-code-base#readme",
+  "repository": "https://github.com/AddOnPJ/claude-code-base",
+  "license": "MIT",
+  "keywords": ["scaffold", "agents-md", "claude-md", "hooks", "guard", "review", "japanese"],
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Language / 言語",
+      "description": "Language for templates and messages / 雛形とメッセージの言語",
+      "options": ["ja", "en"],
+      "default": "ja"
+    },
+    "guard_bash": {
+      "type": "boolean",
+      "title": "Block dangerous commands / 危険なコマンドを止める",
+      "description": "Block rm -rf on broad paths, force push, reset --hard, curl|sh, reading .env, making a repo public",
+      "default": true
+    },
+    "guard_secrets": {
+      "type": "boolean",
+      "title": "Block writing secrets / 秘密情報の書き込みを止める",
+      "description": "Block writing files that contain API keys, tokens, or private keys",
+      "default": true
+    },
+    "session_check": {
+      "type": "boolean",
+      "title": "Check project setup at start / 開始時に土台を点検",
+      "description": "At session start, tell Claude if AGENTS.md / CLAUDE.md is missing or too long",
+      "default": true
+    }
+  }
+}

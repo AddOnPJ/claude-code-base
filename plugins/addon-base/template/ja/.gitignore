@@ -1,0 +1,21 @@
+# Claude Code 個人設定（共有しない）
+CLAUDE.local.md
+.claude/settings.local.json
+
+# 秘密情報
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+
+# OS / エディタ
+.DS_Store
+Thumbs.db
+desktop.ini

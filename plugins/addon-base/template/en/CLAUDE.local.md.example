@@ -1,0 +1,8 @@
+# Personal notes (rename to CLAUDE.local.md; git-ignored)
+
+- Local environment: (e.g.) Windows 11 / WSL2, Python 3.12
+- Personal working rules: (e.g.) answer with the conclusion first
+- Dev URLs / test data location: (e.g.) http://localhost:3000
+
+<!-- To share across git worktrees, import a file from your home directory in CLAUDE.md instead,
+     e.g. @~/.claude/my-project-instructions.md -->

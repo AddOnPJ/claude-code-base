@@ -1,0 +1,8 @@
+# 個人用メモ（このファイルを CLAUDE.local.md にリネームして使う。git には入らない）
+
+- ローカル環境: （例）Windows 11 / WSL2、Python 3.12
+- 自分の作業ルール: （例）説明は日本語、結論から
+- 開発用URL・テストデータの場所: （例）http://localhost:3000
+
+<!-- 複数の git worktree で共有したいなら、代わりに CLAUDE.md に
+     @~/.claude/my-project-instructions.md のような import を書く方法もある -->

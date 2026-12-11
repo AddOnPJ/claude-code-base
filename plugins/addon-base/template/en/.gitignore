@@ -1,0 +1,21 @@
+# Claude Code personal settings (not shared)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
