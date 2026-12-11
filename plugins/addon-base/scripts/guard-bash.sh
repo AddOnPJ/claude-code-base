@@ -23,8 +23,18 @@ has '(curl|wget|iwr|Invoke-WebRequest)[^|]*\| *(ba|z)?sh' && \
 has 'gh +repo +(edit|create) .*(--visibility[ =]+public|--public)' && \
   block "リポジトリを公開にする操作は止めました。本人が GitHub で行ってください" \
         "Blocked making a repository public; the user should do this themselves"
+# .env contents: a command that prints a file, then a .env-type file in the same command.
+# The command must be a whole word, so `git log --name-only -- .env` ("nl" in "only") passes.
+# Arguments are read up to a pipe, ; or &, or the end of the JSON string (an unescaped ").
+# Best effort only: a script (python -c ...) can still read the file.
+q="'"
+start='(^|[[:space:]"(;|&`/'$q'])'
+reader='(cat|tac|nl|head|tail|less|more|bat|type|Get-Content|gc|Select-String|sls|findstr|grep|egrep|fgrep|rg|sed|awk|gawk|cut|sort|diff|strings|od|xxd|hexdump)'
+args='([[:space:]]([^|;&"\\]|\\.)*)?'
+edge='([[:space:]/<"'$q']|\\"|\\\\)'
+envfile='[A-Za-z0-9_.-]*\.env(\.[A-Za-z0-9_-]+)*([[:space:]"|;&)>'$q']|\\|$)'
 printf '%s' "$input" | sed -E 's/\.env\.(example|sample|template)//g' | \
-  grep -Eq -- '(cat|less|more|head|tail|type|Get-Content|bat|nl)[^|;&]*\.env(\.|"| |$)' && \
+  grep -Eq -- "$start$reader$args$edge$envfile" && \
   block ".env の中身を表示するのは止めました" "Blocked printing the contents of a .env file"
 
 exit 0
