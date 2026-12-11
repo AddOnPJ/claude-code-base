@@ -90,5 +90,13 @@ else
   done < <(find "$root" -path "$root/.git" -prune -o \( -name '*.json' -o -name '*.json.example' \) -type f -print)
 fi
 
+# --- every skill is documented in both READMEs and in the help skill
+for d in "$root"/plugins/addon-base/skills/*/; do
+  n=$(basename "$d")
+  for doc in README.md README.en.md plugins/addon-base/skills/help/SKILL.md; do
+    if grep -q "/addon-base:$n" "$root/$doc"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL docs: $doc does not mention /addon-base:$n"; fi
+  done
+done
+
 echo "passed: $pass  failed: $fail"
 [ "$fail" = 0 ]

@@ -1,0 +1,8 @@
+# 自分だけの設定 / personal settings
+CLAUDE.local.md
+.claude/settings.local.json
+
+# 秘密情報 / secrets
+.env
+.env.*
+!.env.example
