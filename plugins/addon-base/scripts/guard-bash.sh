@@ -23,7 +23,7 @@ has '(curl|wget|iwr|Invoke-WebRequest)[^|]*\| *(ba|z)?sh' && \
 has 'gh +repo +(edit|create) .*(--visibility[ =]+public|--public)' && \
   block "リポジトリを公開にする操作は止めました。本人が GitHub で行ってください" \
         "Blocked making a repository public; the user should do this themselves"
-printf '%s' "$input" | sed 's/\.env\.\(example\|sample\|template\)//g' | \
+printf '%s' "$input" | sed -E 's/\.env\.(example|sample|template)//g' | \
   grep -Eq -- '(cat|less|more|head|tail|type|Get-Content|bat|nl)[^|;&]*\.env(\.|"| |$)' && \
   block ".env の中身を表示するのは止めました" "Blocked printing the contents of a .env file"
 

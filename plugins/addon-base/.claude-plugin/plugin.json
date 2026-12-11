@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "addon-base",
   "displayName": "AddOn Base",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Claude Code の土台：プロジェクトの雛形作成と既存リポジトリの移行、レビュー・修正・コミットのスキル、専門エージェント、危険なコマンドと秘密情報の書き込みを止めるフック / A foundation for Claude Code projects: scaffolding, migration of existing repos, review/fix/commit skills, specialist agents, and guard hooks",
   "author": { "name": "AddOnPJ", "url": "https://github.com/AddOnPJ" },
   "homepage": "https://github.com/AddOnPJ/claude-code-base#readme",
